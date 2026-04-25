@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Calculations</title>
+    <meta name="description" content="Configurable calculator cards for crypto, finance, fitness and more.">
+    <meta name="theme-color" content="#161922">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+        <h1>Fast Calculations</h1>
+        <div class="header-actions">
+            <button class="header-btn" id="theme-btn" title="Theme settings">Theme</button>
+            <button class="header-btn" id="templates-btn" title="Browse calculator templates (T)">Templates</button>
+            <button class="header-btn" id="import-btn" title="Import calculators from JSON file">Import</button>
+            <button class="header-btn" id="export-btn" title="Export all calculators as JSON file">Export</button>
+            <button class="header-btn" id="save-link-btn" title="Save all calculators as a bookmarkable URL">Save as Link</button>
+            <button class="add-btn" id="add-btn">+ New (N)</button>
+        </div>
+        <input type="file" id="import-file" accept=".json" hidden>
+    </header>
+
+    <div class="toast" id="toast"></div>
+    <div class="grid" id="grid"></div>
+
+    <!-- New/Edit Calculator Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <h2 id="modal-title">New Calculator</h2>
+
+            <div class="modal-field">
+                <label for="calc-name">Name</label>
+                <input type="text" id="calc-name" placeholder="e.g. Crypto Profit">
+            </div>
+
+            <div class="modal-field">
+                <label for="calc-desc">Description (optional)</label>
+                <input type="text" id="calc-desc" placeholder="What this calculates">
+            </div>
+
+            <div class="modal-field">
+                <label>Inputs</label>
+                <div class="inputs-list" id="inputs-list"></div>
+                <button class="add-input-btn" id="add-input">+ Add Input</button>
+            </div>
+
+            <div class="modal-field">
+                <label for="calc-formula">Formula</label>
+                <textarea id="calc-formula" placeholder="e.g. price * quantity * (1 + tax / 100)"></textarea>
+                <span class="hint">Use variable names from your inputs. Write <strong>a^b</strong> for power, <strong>√x</strong> for square root, <strong>|x|</strong> for absolute value. Also supports Math.log(), Math.min(), Math.max(). Reference another calculator with $Name.</span>
+            </div>
+
+            <div class="modal-field">
+                <label for="calc-result-label">Result Label</label>
+                <input type="text" id="calc-result-label" placeholder="Result" value="Result">
+            </div>
+
+            <div class="modal-row">
+                <div class="modal-field flex-1">
+                    <label for="calc-prefix">Prefix (e.g. $)</label>
+                    <input type="text" id="calc-prefix" placeholder="$">
+                </div>
+                <div class="modal-field flex-1">
+                    <label for="calc-suffix">Suffix (e.g. %)</label>
+                    <input type="text" id="calc-suffix" placeholder="%">
+                </div>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="btn-cancel" id="modal-cancel">Cancel</button>
+                <button class="btn-save" id="modal-save">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Modal -->
+    <div class="modal-overlay" id="theme-modal">
+        <div class="modal">
+            <h2>Theme Settings</h2>
+            <div class="theme-section">
+                <label>Preset</label>
+                <div class="theme-presets">
+                    <button class="theme-preset-btn" data-preset="dark">Dark</button>
+                    <button class="theme-preset-btn" data-preset="light">Light</button>
+                    <button class="theme-preset-btn" data-preset="midnight">Midnight</button>
+                    <button class="theme-preset-btn" data-preset="solarized">Solarized</button>
+                    <button class="theme-preset-btn" data-preset="nord">Nord</button>
+                    <button class="theme-preset-btn" data-preset="custom">Custom</button>
+                </div>
+            </div>
+            <hr class="theme-divider">
+            <div class="theme-section">
+                <label>Customize Colors</label>
+                <div class="color-grid">
+                    <div class="color-row"><label>Page Background</label><input type="color" data-var="--bg-page"></div>
+                    <div class="color-row"><label>Card Background</label><input type="color" data-var="--bg-card"></div>
+                    <div class="color-row"><label>Input Background</label><input type="color" data-var="--bg-input"></div>
+                    <div class="color-row"><label>Border Color</label><input type="color" data-var="--border"></div>
+                    <div class="color-row"><label>Primary Text</label><input type="color" data-var="--text-primary"></div>
+                    <div class="color-row"><label>Secondary Text</label><input type="color" data-var="--text-secondary"></div>
+                    <div class="color-row"><label>Headings</label><input type="color" data-var="--text-heading"></div>
+                    <div class="color-row"><label>Accent Color</label><input type="color" data-var="--accent"></div>
+                    <div class="color-row"><label>Result Numbers</label><input type="color" data-var="--result-color"></div>
+                    <div class="color-row"><label>Formula Text</label><input type="color" data-var="--formula-color"></div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" id="theme-reset">Reset</button>
+                <button class="btn-save" id="theme-close">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates Modal -->
+    <div class="modal-overlay" id="templates-modal">
+        <div class="modal modal-wide">
+            <div class="templates-header">
+                <h2>Templates</h2>
+                <input type="text" id="templates-search" placeholder="Search templates..." class="templates-search">
+            </div>
+            <div id="templates-content"></div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" id="templates-close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/templates.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
